@@ -1,0 +1,34 @@
+name: Compile animations library
+
+# Runs on every push so a commit that cannot build the library is caught
+# before it is tagged for JitPack.
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Same JDK as jitpack.yml, so CI and the JitPack build agree.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      # The AAR requires compileSdk 37 (minCompileSdk=37).
+      - name: Install Android SDK platform 37
+        run: |
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER="$(command -v sdkmanager)"
+          yes | "$SDKMANAGER" "platforms;android-37" > /dev/null
+
+      # Same work jitpack.yml performs: build the AAR and materialise the
+      # publication, which also validates the generated POM.
+      - name: Assemble and publish the library locally
+        run: ./gradlew :animations:assembleRelease :animations:publishReleasePublicationToLocalRepository --stacktrace
