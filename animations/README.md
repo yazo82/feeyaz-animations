@@ -13,16 +13,36 @@ and the raw artifact to `animations/build/outputs/aar/animations-release.aar`.
 
 ## Installation
 
-Publish the module to a local or remote Maven repository, then add:
+The library is published on [JitPack](https://jitpack.io/#yazo82/feeyaz-animations). Add the
+repository where your project resolves dependencies (`settings.gradle.kts` for a module-based
+setup, or the root `build.gradle.kts` if your build declares repositories there):
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
+```
+
+Then add the dependency:
 
 ```kotlin
 dependencies {
-    implementation("com.feeyaz.animations:animations:0.1.0")
+    implementation("com.github.yazo82.feeyaz-animations:animations:0.1.0")
 }
 ```
 
 The module is built against Jetpack Compose (UI, Foundation and Animation) and Material 3 is not
-required. Consumers must supply a Compose-enabled project with `minSdk 29` or higher.
+required. Consumers must supply a Compose-enabled project with `compileSdk 37` (`minCompileSdk=37`
+is recorded in the AAR) and `minSdk 29` or higher.
+
+To consume an unpublished build locally instead, run
+`./gradlew :animations:publishReleasePublicationToLocalRepository` and use
+`implementation("com.feeyaz.animations:animations:0.1.0")` with the generated
+`animations/build/repo` maven repository.
 
 ## Global controls
 
