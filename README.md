@@ -20,6 +20,71 @@ FeeyazAnimationPlayground/
 ./gradlew :app:assembleDebug
 ```
 
+## Use this in your project
+
+The library is published on [JitPack](https://jitpack.io/#yazo82/feeyaz-animations). Add the
+repository where your project resolves dependencies — `settings.gradle.kts` in a module-based
+setup, or the root `build.gradle.kts` → `allprojects { repositories { ... } }` if your build
+still declares them there:
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
+```
+
+Then add the dependency:
+
+```kotlin
+dependencies {
+    implementation("com.github.yazo82.feeyaz-animations:animations:0.1.0")
+}
+```
+
+Minimal usage — every component is a plain composable:
+
+```kotlin
+import com.feeyaz.animations.buttons.SpringPressButton
+
+SpringPressButton(
+    text = "Continue",
+    onClick = { /* ... */ },
+)
+```
+
+Colours, sizing and timing are per-component parameters with sensible defaults; see
+[`animations/COMPONENTS.md`](animations/COMPONENTS.md) for every component's signature. If you
+want app-wide playback control, provide `LocalAnimationSpeed` and `LocalReducedMotion` as shown in
+[`animations/README.md`](animations/README.md).
+
+### Requirements
+
+- **`compileSdk 37`** — the AAR records `minCompileSdk=37`, so a consumer on `compileSdk 36` fails
+  at build time with an AAR metadata error rather than at runtime.
+- `minSdk 29` or higher.
+- A Compose-enabled build (Kotlin 2.x with the Compose compiler plugin). Compose UI, Foundation and
+  Animation are pulled in transitively; Material 3 is not required.
+
+### Releasing a new version
+
+JitPack builds per git tag, so the tag is the version consumers resolve:
+
+1. Change `version` in the `afterEvaluate` publication block of
+   [`animations/build.gradle.kts`](animations/build.gradle.kts) (currently `0.1.0`). Optionally
+   match `versionName` in `app/build.gradle.kts`.
+2. Commit and push to `main`.
+3. Tag the same commit and push the tag — this is what triggers the JitPack build:
+   `git tag 0.1.1 && git push origin 0.1.1`.
+4. Wait for `https://jitpack.io/#yazo82/feeyaz-animations/0.1.1` to go green, then update the
+   dependency line above. Consumers pinned to `0.1.0` keep working.
+
+Keep the POM `version` and the tag identical; a mismatch does not break resolution (JitPack uses the
+tag) but produces misleading metadata in the published POM.
+
 ## Stack
 
 - Kotlin 2.2.10, Jetpack Compose (BOM 2026.02.01), Material 3
