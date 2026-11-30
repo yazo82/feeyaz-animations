@@ -1,0 +1,7 @@
+# JitPack build configuration.
+# Builds and installs only the reusable library module, so the playground app
+# can never break a published release.
+jdk:
+  - openjdk21
+install:
+  - ./gradlew :animations:publishReleasePublicationToMavenLocal
