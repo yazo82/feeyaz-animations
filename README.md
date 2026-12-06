@@ -124,3 +124,9 @@ The loader ports in `animations/loaders` are adapted from the MIT-licensed
 controls are adapted from the MIT-licensed [Sakuga VFX](https://sakuga-vfx.vercel.app/gallery/)
 project. Their sources, licence and the two original assets that were deliberately not copied are
 recorded in `animations/COMPONENTS.md`.
+
+`LiquidMetalButton` and `BentoBoxGrid` re-implement the documented behaviour of two
+[Wensity UI](https://ui.wensity.com/) components. Those components are paid "Pro" items whose
+source is not published, so no code was copied; the Compose implementations are independent and
+were written from the public prop and behaviour descriptions. Licensing details are recorded in
+`animations/COMPONENTS.md`.

@@ -65,9 +65,11 @@ also accepts its own colour, dimension and timing parameters.
 | Category | Component | File |
 | --- | --- | --- |
 | Buttons | `SpringPressButton` | `buttons/SpringPressButton.kt` |
+| Buttons | `LiquidMetalButton` | `buttons/LiquidMetalButton.kt` |
 | Buttons | `SakugaImpactButton` | `buttons/SakugaImpactButton.kt` |
 | Buttons | `SakugaSecondaryButton` | `buttons/SakugaSecondaryButton.kt` |
 | Cards | `ExpandableTiltCard` | `cards/ExpandableTiltCard.kt` |
+| Cards | `BentoBoxGrid` | `cards/BentoBoxGrid.kt` |
 | Text | `KineticHeadline` | `text/KineticHeadline.kt` |
 | Text | `ShimmerText` | `text/ShimmerText.kt` |
 | Text | `NeonGlowText` | `text/NeonGlowText.kt` |
@@ -135,7 +137,13 @@ Nine text effects (`NeonGlowText`, `WaveText`, `ChromeText`, `ScrambleText`, `Ex
 `LongShadowText`, `ReflectionText`, `TypewriterText`, `RainbowText`) are adapted from the
 MIT-licensed [Colorion CSS Text Effects](https://text-effects.colorion.co/) library.
 
-No CSS is shipped; every port was re-authored natively in Compose.
+Two layout and button components (`LiquidMetalButton`, `BentoBoxGrid`) are independent native
+re-implementations of components published by [Wensity UI](https://ui.wensity.com/). Those two
+components are paid "Pro" items on the Wensity site, so their source was never available or copied
+here: both were written from the public documentation of their props and behaviour. If you need
+visual parity with the original, obtain a Wensity licence and compare against their source; the
+Apache-2.0 licence on this library covers the Compose code in this repository, not Wensity's
+design or names.
 
 Twelve control animations (`SakugaImpactButton`, `SakugaSecondaryButton`, `SakugaToggle`,
 `SakugaSlider`, `SakugaCheckbox`, `SakugaRadioGroup`, `SakugaTextField`, `SakugaTabs`,

@@ -3,6 +3,7 @@ package com.feeyaz.playground.registry
 import androidx.compose.ui.unit.dp
 import com.feeyaz.animations.core.model.AnimationCategory
 import com.feeyaz.playground.ui.demos.AuroraBackgroundDemo
+import com.feeyaz.playground.ui.demos.BentoBoxGridDemo
 import com.feeyaz.playground.ui.demos.ChromeTextDemo
 import com.feeyaz.playground.ui.demos.ConfettiBurstDemo
 import com.feeyaz.playground.ui.demos.EchoPulseLoaderDemo
@@ -13,6 +14,7 @@ import com.feeyaz.playground.ui.demos.FlipRevealCardDemo
 import com.feeyaz.playground.ui.demos.GyroRingsLoaderDemo
 import com.feeyaz.playground.ui.demos.HoldToConfirmButtonDemo
 import com.feeyaz.playground.ui.demos.KineticHeadlineDemo
+import com.feeyaz.playground.ui.demos.LiquidMetalButtonDemo
 import com.feeyaz.playground.ui.demos.LongShadowTextDemo
 import com.feeyaz.playground.ui.demos.NeonGlowTextDemo
 import com.feeyaz.playground.ui.demos.OrbitDotsLoaderDemo
@@ -70,6 +72,20 @@ object ComponentRegistry {
             preview = { SpringPressButtonDemo() },
         ),
         AnimationComponent(
+            id = "liquid-metal-button",
+            name = "Liquid Metal Button",
+            category = AnimationCategory.BUTTONS,
+            description = "A pill or circle button ringed in flowing liquid metal with a rainbow edge.",
+            keywords = listOf("button", "liquid metal", "chrome", "metallic", "shader", "cta", "pill"),
+            version = "0.1.0",
+            dateAdded = LocalDate.of(2026, 12, 6),
+            isFeatured = true,
+            stageHeight = 260.dp,
+            explanation = "The ring is the difference of two rounded rectangles, clipped and filled with a brushed-chrome gradient plus two travelling gradient layers: white crests and a faint hue-shifted sheen. Phase advances on the frame clock, so speed, the library playback multiplier and a press surge all scale the flow without restarting an infinite transition.",
+            techniques = listOf("Canvas", "PathOperation.Difference", "clipPath", "withFrameNanos", "sweep shading"),
+            preview = { LiquidMetalButtonDemo() },
+        ),
+        AnimationComponent(
             id = "expandable-tilt-card",
             name = "Tilt & Expand Card",
             category = AnimationCategory.CARDS,
@@ -82,6 +98,20 @@ object ComponentRegistry {
             explanation = "Two Animatable values drive rotationX and rotationY from the touch offset, with camera distance creating perspective. Releasing springs the card flat. Tapping toggles a body slot with AnimatedVisibility and expand/shrink specs.",
             techniques = listOf("Animatable", "detectTapGestures", "graphicsLayer", "AnimatedVisibility"),
             preview = { ExpandableTiltCardDemo() },
+        ),
+        AnimationComponent(
+            id = "bento-box-grid",
+            name = "Bento Box Grid",
+            category = AnimationCategory.CARDS,
+            description = "A bento grid where tapping a tile promotes it to the front and the rest glide around it.",
+            keywords = listOf("grid", "bento", "layout", "dashboard", "reorder", "tiles", "responsive"),
+            version = "0.1.0",
+            dateAdded = LocalDate.of(2026, 12, 6),
+            isFeatured = true,
+            stageHeight = 400.dp,
+            explanation = "Tiles are packed into a four-column grid (two on narrow screens) with a first-fit scan, so five footprints interlock without holes. Promoting a tile re-runs the packing; every tile animates to its new offset on a damped spring while the promoted one lifts on its own z-index. Tiles pop in with a short stagger on first composition.",
+            techniques = listOf("animateIntOffsetAsState", "first-fit packing", "BoxWithConstraints", "zIndex", "staggered Animatable"),
+            preview = { BentoBoxGridDemo() },
         ),
         AnimationComponent(
             id = "kinetic-headline",

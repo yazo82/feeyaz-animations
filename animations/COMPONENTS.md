@@ -25,6 +25,20 @@ Gradient action button with press compression and a bouncy release.
 
 Uses `collectIsPressedAsState`, `animateFloatAsState`, `animateDpAsState` and `graphicsLayer`.
 
+### `LiquidMetalButton` — `buttons/LiquidMetalButton.kt` **(Wensity UI: Liquid Metal Button)**
+
+Pill or circle button whose rim is a flowing chrome ring. Parameters: `text`, `onClick`, `enabled`,
+`size` (`Sm`/`Md`/`Lg` presets for padding, label size, circle diameter and rim), `shape`
+(`Pill`/`Circle`), `themeMode` (`Auto`/`Light`/`Dark`), `tint`, `speed` (0–3), `iridescence`
+(0–1), `rim`, `contentColor`, `leadingContent`, `contentDescription`.
+
+The ring is the difference of two rounded-rect paths, clipped and filled with a tilted
+brushed-chrome gradient plus two travelling layers: white crests from a raised-cosine and a faint
+hue-shifted sheen at the same crest positions. Phase advances on the frame clock (`withFrameNanos`)
+so `speed`, `LocalAnimationSpeed` and a press surge (2.6×) scale the flow without restarting an
+infinite transition; reduced motion freezes it. There is no hover on touch, so a press stands in
+for the original's hover speed-up.
+
 ### `SakugaImpactButton` — `buttons/SakugaImpactButton.kt` **(Sakuga VFX: Button)**
 
 Anime impact-frame button: squash, one-frame invert, burst, clouds and ドン!. Parameters: `text`,
@@ -47,6 +61,19 @@ Tilts toward the touch point, lifts, and expands a body slot on tap.
 Key parameters: `title`, `subtitle`, `accent`, `containerColor`, `cornerRadius`,
 `initiallyExpanded`, `onExpandedChange`, `body`. Tilt uses two `Animatable` values and is skipped
 when reduced motion is enabled. Expansion uses `AnimatedVisibility`.
+
+### `BentoBoxGrid` — `cards/BentoBoxGrid.kt` **(Wensity UI: Bento Grid Layout)**
+
+Responsive bento grid whose tiles glide into place when one is promoted to the front. Parameters:
+`tiles` (`BentoTile`: `id`, `size`, `accent`, `title`, `description`), `expandable`, `gap`
+(`14.dp`), `rowHeight` (`96.dp`), `compactBreakpoint` (`520.dp`), `cornerRadius`, `containerColor`,
+`titleColor`, `descriptionColor`, `onTileClick`, `tileContent`.
+
+Footprints (`Sm` 1×1, `Md` 2×1, `Wide` 4×1, `Tall` 1×2, `Lg` 2×2) are packed by a first-fit scan
+into four columns, or two below the breakpoint where spans are clamped to fit. Promoting a tile
+re-packs the grid; every tile animates to its new offset with `animateIntOffsetAsState` while the
+promoted one takes a higher `zIndex` and a focused border. Tiles pop in with a 70 ms stagger on
+first composition; reduced motion snaps both offset and entrance.
 
 ## Text
 
@@ -296,6 +323,21 @@ both sides of the bubble, snaps wedges above it, expands a ring off the button a
 
 No Kinetics-derived components are present yet. When adding a converted snippet, append an entry
 with its source URL, author, licence and any reproduction limitations.
+
+### Wensity UI (Pro components)
+
+`LiquidMetalButton` and `BentoBoxGrid` re-implement the behaviour of two Wensity UI components:
+
+- Site: <https://ui.wensity.com/components/liquid-metal-button> and
+  <https://ui.wensity.com/components/bento-box-grid>
+- Licence: Wensity Pro (paid). The source is not published and is not covered by an open licence.
+
+Nothing was copied: both components were written from the public prop tables and behaviour
+descriptions, with no access to the original React/Tailwind/WebGL code. They are independent
+Compose implementations, so the Apache-2.0 licence of this library covers this code only, not
+Wensity's designs, names or source. If a Wensity licence is obtained later, compare against their
+source before claiming visual parity. Do not replace these files with converted Wensity source
+unless the licence held by this project permits redistribution.
 
 ### Colorion CSS Loader Library
 
