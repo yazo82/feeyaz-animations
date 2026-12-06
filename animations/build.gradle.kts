@@ -55,7 +55,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.feeyaz.animations"
                 artifactId = "animations"
-                version = "0.1.0"
+                version = "0.2.0"
 
                 pom {
                     name.set("Feeyaz Animations")

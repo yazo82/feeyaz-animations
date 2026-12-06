@@ -8,7 +8,7 @@ playground application and can be built, tested and published on its own.
 ./gradlew :animations:publishReleasePublicationToLocalRepository
 ```
 
-The published AAR is written to `animations/build/repo/com/feeyaz/animations/animations/0.1.0/`
+The published AAR is written to `animations/build/repo/com/feeyaz/animations/animations/0.2.0/`
 and the raw artifact to `animations/build/outputs/aar/animations-release.aar`.
 
 ## Installation
@@ -31,9 +31,13 @@ Then add the dependency:
 
 ```kotlin
 dependencies {
-    implementation("com.github.yazo82.feeyaz-animations:animations:0.1.0")
+    implementation("com.github.yazo82:feeyaz-animations:0.2.0")
 }
 ```
+
+JitPack serves the artifact under `com.github.yazo82` with the repository name as the artifact ID,
+which is why the coordinate is `com.github.yazo82:feeyaz-animations` rather than the module's own
+`com.feeyaz.animations:animations` (that form only applies to the local publication below).
 
 The module is built against Jetpack Compose (UI, Foundation and Animation) and Material 3 is not
 required. Consumers must supply a Compose-enabled project with `compileSdk 37` (`minCompileSdk=37`
@@ -41,7 +45,7 @@ is recorded in the AAR) and `minSdk 29` or higher.
 
 To consume an unpublished build locally instead, run
 `./gradlew :animations:publishReleasePublicationToLocalRepository` and use
-`implementation("com.feeyaz.animations:animations:0.1.0")` with the generated
+`implementation("com.feeyaz.animations:animations:0.2.0")` with the generated
 `animations/build/repo` maven repository.
 
 ## Global controls

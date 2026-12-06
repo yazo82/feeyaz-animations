@@ -41,7 +41,7 @@ Then add the dependency:
 
 ```kotlin
 dependencies {
-    implementation("com.github.yazo82.feeyaz-animations:animations:0.1.0")
+    implementation("com.github.yazo82:feeyaz-animations:0.2.0")
 }
 ```
 
@@ -74,13 +74,17 @@ want app-wide playback control, provide `LocalAnimationSpeed` and `LocalReducedM
 JitPack builds per git tag, so the tag is the version consumers resolve:
 
 1. Change `version` in the `afterEvaluate` publication block of
-   [`animations/build.gradle.kts`](animations/build.gradle.kts) (currently `0.1.0`). Optionally
+   [`animations/build.gradle.kts`](animations/build.gradle.kts) (currently `0.2.0`). Optionally
    match `versionName` in `app/build.gradle.kts`.
 2. Commit and push to `main`.
 3. Tag the same commit and push the tag — this is what triggers the JitPack build:
-   `git tag 0.1.1 && git push origin 0.1.1`.
-4. Wait for `https://jitpack.io/#yazo82/feeyaz-animations/0.1.1` to go green, then update the
-   dependency line above. Consumers pinned to `0.1.0` keep working.
+   `git tag 0.2.1 && git push origin 0.2.1`.
+4. Wait for `https://jitpack.io/#yazo82/feeyaz-animations/0.2.1` to go green, then update the
+   dependency line above. Consumers pinned to `0.2.0` keep working.
+
+JitPack publishes the library as `com.github.yazo82:feeyaz-animations:<tag>`: it takes the owner
+as group and the repository name as artifact ID, not this module's `com.feeyaz.animations:animations`
+group. Keep the dependency line in that form.
 
 Keep the POM `version` and the tag identical; a mismatch does not break resolution (JitPack uses the
 tag) but produces misleading metadata in the published POM.
