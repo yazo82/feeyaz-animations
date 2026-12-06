@@ -21,12 +21,19 @@ jobs:
           java-version: '21'
           cache: gradle
 
-      # The AAR requires compileSdk 37 (minCompileSdk=37).
+      # The AAR requires compileSdk 37 (minCompileSdk=37). API 37 ships only as
+      # minor releases, so the package is platforms;android-37.0: there is no
+      # platforms;android-37 in Google's SDK repository.
       - name: Install Android SDK platform 37
         run: |
           SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
           [ -x "$SDKMANAGER" ] || SDKMANAGER="$(command -v sdkmanager)"
-          yes | "$SDKMANAGER" "platforms;android-37" > /dev/null
+          echo "ANDROID_HOME=${ANDROID_HOME}"
+          echo "sdkmanager=${SDKMANAGER}"
+          "$SDKMANAGER" --version || true
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-37.0"
+          ls "${ANDROID_HOME}/platforms"
 
       # Same work jitpack.yml performs: build the AAR and materialise the
       # publication, which also validates the generated POM.
