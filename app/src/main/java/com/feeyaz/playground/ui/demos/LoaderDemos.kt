@@ -12,6 +12,7 @@ import com.feeyaz.animations.loaders.FerrisDotsLoader
 import com.feeyaz.animations.loaders.GyroRingsLoader
 import com.feeyaz.animations.loaders.OrbitDotsLoader
 import com.feeyaz.animations.loaders.PendulumLoader
+import com.feeyaz.animations.loaders.PopsicleLoader
 import com.feeyaz.animations.loaders.QuadCoreLoader
 import com.feeyaz.animations.loaders.RadarSweepLoader
 import com.feeyaz.animations.loaders.RainfallLoader
@@ -218,6 +219,22 @@ fun RainfallLoaderDemo() {
             options = listOf("3", "5", "7"),
             selectedIndex = (drops - 3) / 2,
             onSelect = { drops = 3 + it * 2 },
+        )
+    }
+}
+
+@Composable
+fun PopsicleLoaderDemo() {
+    var sizeIndex by remember { mutableIntStateOf(1) }
+    val widths = listOf(45, 64, 90)
+
+    DemoColumn {
+        PopsicleLoader(width = widths[sizeIndex].dp)
+        DemoCaption("Bites eat the popsicle from the top corner in steps, then the stick fades and the loop restarts.")
+        DemoChipRow(
+            options = listOf("45", "64", "90"),
+            selectedIndex = sizeIndex,
+            onSelect = { sizeIndex = it },
         )
     }
 }

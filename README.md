@@ -127,7 +127,8 @@ The loader ports in `animations/loaders` are adapted from the MIT-licensed
 [Colorion CSS Text Effects](https://text-effects.colorion.co/) library. The twelve `Sakuga*`
 controls are adapted from the MIT-licensed [Sakuga VFX](https://sakuga-vfx.vercel.app/gallery/)
 project. Their sources, licence and the two original assets that were deliberately not copied are
-recorded in `animations/COMPONENTS.md`.
+recorded in `animations/COMPONENTS.md`. `PopsicleLoader` is adapted from the MIT-licensed
+[lovely-cougar-22 loader](https://uiverse.io/mihocsaszilard/lovely-cougar-22) on Uiverse.
 
 `LiquidMetalButton` and `BentoBoxGrid` re-implement the documented behaviour of two
 [Wensity UI](https://ui.wensity.com/) components. Those components are paid "Pro" items whose

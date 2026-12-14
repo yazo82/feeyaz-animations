@@ -19,6 +19,7 @@ import com.feeyaz.playground.ui.demos.LongShadowTextDemo
 import com.feeyaz.playground.ui.demos.NeonGlowTextDemo
 import com.feeyaz.playground.ui.demos.OrbitDotsLoaderDemo
 import com.feeyaz.playground.ui.demos.PendulumLoaderDemo
+import com.feeyaz.playground.ui.demos.PopsicleLoaderDemo
 import com.feeyaz.playground.ui.demos.QuadCoreLoaderDemo
 import com.feeyaz.playground.ui.demos.RadarSweepLoaderDemo
 import com.feeyaz.playground.ui.demos.RainbowTextDemo
@@ -366,6 +367,19 @@ object ComponentRegistry {
             explanation = "Each ring is a plain circle on its own graphics layer. One rotates around X and the other around Y with a tightened camera distance, which turns the flat circles into perspective ellipses that cross as they tumble.",
             techniques = listOf("graphicsLayer", "rotationX", "rotationY", "cameraDistance"),
             preview = { GyroRingsLoaderDemo() },
+        ),
+        AnimationComponent(
+            id = "popsicle-loader",
+            name = "Popsicle Loader",
+            category = AnimationCategory.LOADERS,
+            description = "A popsicle is bitten away from the top corner, then the bare stick fades and the loop restarts.",
+            keywords = listOf("loader", "loading", "popsicle", "ice cream", "bites", "fun"),
+            version = "0.1.0",
+            dateAdded = LocalDate.of(2026, 12, 11),
+            isFeatured = true,
+            explanation = "The body is a rounded path filled with a hard-split cream and chocolate gradient. Seven circles are subtracted from it with PathOperation.Difference, each growing from nothing to its final radius in its own slice of the cycle, so the bites land one after another. A single linear clock drives everything, and after the last bite the stick grows, rotates 45 degrees, darkens and fades out before the cycle restarts.",
+            techniques = listOf("Canvas", "PathOperation.Difference", "Brush.horizontalGradient", "LinearEasing"),
+            preview = { PopsicleLoaderDemo() },
         ),
         AnimationComponent(
             id = "flip-reveal-card",

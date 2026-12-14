@@ -2,8 +2,8 @@
 
 Status: all entries below compile in `:animations:assembleRelease` and are demonstrated by the
 playground app. Every component is a native Compose implementation. Entries marked **Colorion**
-are adapted from the Colorion CSS Loader Library or the Colorion CSS Text Effects library; see the
-licensing notes at the end.
+are adapted from the Colorion CSS Loader Library or the Colorion CSS Text Effects library, and
+entries marked **Uiverse** come from Uiverse; see the licensing notes at the end.
 
 ## Buttons
 
@@ -197,6 +197,18 @@ Falling streaks in a clipped column. Parameters: `width`, `height`, `dropCount`,
 Two rings tumbling on perpendicular 3D axes. Parameters: `size`, `color`, `strokeWidth`,
 `perspective`, `durationMillis`. Uses `rotationX`/`rotationY` with a tightened `cameraDistance`.
 
+### `PopsicleLoader` — `loaders/PopsicleLoader.kt` **(Uiverse: Lovely Cougar)**
+
+Popsicle bitten away from its top corner, then the bare stick fades and the loop restarts.
+Parameters: `width` (`45.dp`, height is twice the width), `creamColor`, `chocolateColor`,
+`chocolateEdgeColor`, `stickColor`, `stickOutlineColor`, `durationMillis` (`6000`).
+
+The body is a rounded path filled with a hard-split horizontal gradient. Seven circles — the
+original's radial masks — are subtracted with `PathOperation.Difference`, each growing from
+nothing to its final radius in its own slice of the cycle, so the bites land one after another. A
+single linear clock drives the whole loop. One change from the original: its stick grows to 150x
+without clipping and floods the page; here the wipe stays inside the loader and fades out.
+
 ### `SakugaProgress` — `loaders/SakugaProgress.kt` **(Sakuga VFX: Progress)**
 
 Loading bar with a storm cloud on its leading edge. Parameters: `progress`, `label`, `autoPlay`,
@@ -368,6 +380,18 @@ No CSS is shipped with this library. Each effect was re-authored with Compose te
 `drawText` shadows, gradient brushes or per-letter layers, and every class KDoc names the original
 effect and links its page. Keep this attribution block and the MIT notice with any redistribution
 of the AAR.
+
+### Uiverse
+
+`PopsicleLoader` is adapted from the popsicle loader by mihocsaszilard on Uiverse
+(<https://uiverse.io/mihocsaszilard/lovely-cougar-22>), which is a variation of om_6153's loader
+(<https://uiverse.io/om_6153/sour-pig-20>).
+
+- Licence: MIT (stated on both pages, with a copyright notice for om_6153 and mihocsaszilard)
+
+No CSS is shipped with this library. The loader was re-authored with a Compose Canvas path and a
+subtracted bite path, and the KDoc names both originals. Keep this attribution block and the MIT
+notice with any redistribution of the AAR.
 
 ### Sakuga VFX
 

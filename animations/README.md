@@ -95,6 +95,7 @@ also accepts its own colour, dimension and timing parameters.
 | Loaders | `TriArcLoader` | `loaders/TriArcLoader.kt` |
 | Loaders | `RainfallLoader` | `loaders/RainfallLoader.kt` |
 | Loaders | `GyroRingsLoader` | `loaders/GyroRingsLoader.kt` |
+| Loaders | `PopsicleLoader` | `loaders/PopsicleLoader.kt` |
 | Loaders | `SakugaProgress` | `loaders/SakugaProgress.kt` |
 | Transitions | `FlipRevealCard` | `transitions/FlipRevealCard.kt` |
 | Gestures | `SwipeSnapCard` | `gestures/SwipeSnapCard.kt` |
@@ -136,6 +137,9 @@ do not add a converted snippet unless its licence permits redistribution.
 The eight loader ports (`EchoPulseLoader`, `RadarSweepLoader`, `QuadCoreLoader`,
 `FerrisDotsLoader`, `PendulumLoader`, `TriArcLoader`, `RainfallLoader`, `GyroRingsLoader`) are
 adapted from the MIT-licensed [Colorion CSS Loader Library](https://cssloaders.colorion.co/).
+`PopsicleLoader` is adapted from the MIT-licensed
+[lovely-cougar-22 loader](https://uiverse.io/mihocsaszilard/lovely-cougar-22) on Uiverse, a
+variation of [om_6153's loader](https://uiverse.io/om_6153/sour-pig-20).
 
 Nine text effects (`NeonGlowText`, `WaveText`, `ChromeText`, `ScrambleText`, `ExtrudedText`,
 `LongShadowText`, `ReflectionText`, `TypewriterText`, `RainbowText`) are adapted from the
