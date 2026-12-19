@@ -23,11 +23,39 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.feeyaz.animations.navigation.GlassTabs
 import com.feeyaz.animations.navigation.SegmentedTabs
 import com.feeyaz.playground.ui.theme.PlaygroundTheme
+
+@Composable
+fun GlassTabsDemo() {
+    var selected by remember { mutableIntStateOf(1) }
+    val items = listOf("Work", "Studio", "Journal", "Contact")
+
+    DemoColumn {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(28.dp))
+                .background(Color(0xFFD6D8D6))
+                .padding(horizontal = 16.dp, vertical = 32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            GlassTabs(
+                items = items,
+                selectedIndex = selected,
+                onSelected = { selected = it },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        DemoCaption("Tap a tab or drag the lens. The glass squeezes in flight, then lands and wobbles.")
+    }
+}
 
 @Composable
 fun SegmentedTabsDemo() {

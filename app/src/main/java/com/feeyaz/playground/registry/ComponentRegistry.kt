@@ -11,6 +11,7 @@ import com.feeyaz.playground.ui.demos.ExpandableTiltCardDemo
 import com.feeyaz.playground.ui.demos.ExtrudedTextDemo
 import com.feeyaz.playground.ui.demos.FerrisDotsLoaderDemo
 import com.feeyaz.playground.ui.demos.FlipRevealCardDemo
+import com.feeyaz.playground.ui.demos.GlassTabsDemo
 import com.feeyaz.playground.ui.demos.GyroRingsLoaderDemo
 import com.feeyaz.playground.ui.demos.HoldToConfirmButtonDemo
 import com.feeyaz.playground.ui.demos.KineticHeadlineDemo
@@ -442,6 +443,19 @@ object ComponentRegistry {
             explanation = "Segments share the available width, so the indicator is a single animated offset. The selected label colour crossfades, and each segment exposes a selectable Tab role to accessibility services.",
             techniques = listOf("animateDpAsState", "selectable", "animateColorAsState", "BoxWithConstraints"),
             preview = { SegmentedTabsDemo() },
+        ),
+        AnimationComponent(
+            id = "glass-tabs",
+            name = "Glass Tabs",
+            category = AnimationCategory.NAVIGATION,
+            description = "A tab switch whose selection is a thick lens of liquid glass that squeezes, lands and wobbles between tabs.",
+            keywords = listOf("navigation", "tabs", "glass", "lens", "refraction", "spring", "drag"),
+            version = "0.1.0",
+            dateAdded = LocalDate.of(2026, 12, 19),
+            stageHeight = 280.dp,
+            explanation = "A pill of liquid glass glides between the tabs on an under-damped spring. Its width and height follow the remaining distance to the target, so it narrows in flight and stretches back as it lands and wobbles. The lens is drawn in one Canvas pass: a bright rim, a clipped frosted body and coloured glint streaks orbiting the rim, strongest while it moves and just after it lands. Dragging the lens scrubs the nearest tab and settles on release.",
+            techniques = listOf("Canvas", "Animatable", "spring", "PathMeasure", "detectHorizontalDragGestures"),
+            preview = { GlassTabsDemo() },
         ),
         AnimationComponent(
             id = "aurora-background",

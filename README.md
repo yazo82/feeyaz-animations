@@ -135,3 +135,8 @@ recorded in `animations/COMPONENTS.md`. `PopsicleLoader` is adapted from the MIT
 source is not published, so no code was copied; the Compose implementations are independent and
 were written from the public prop and behaviour descriptions. Licensing details are recorded in
 `animations/COMPONENTS.md`.
+
+`GlassTabs` re-implements the documented behaviour of the Glass Tabs component from
+[ScrollTide](https://www.scrolltide.co/components#c-glass-tabs), another paid item whose source is
+not published; no code was copied, and the Compose version was written from the public description
+and preview video.

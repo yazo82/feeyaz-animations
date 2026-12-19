@@ -2,8 +2,9 @@
 
 Status: all entries below compile in `:animations:assembleRelease` and are demonstrated by the
 playground app. Every component is a native Compose implementation. Entries marked **Colorion**
-are adapted from the Colorion CSS Loader Library or the Colorion CSS Text Effects library, and
-entries marked **Uiverse** come from Uiverse; see the licensing notes at the end.
+are adapted from the Colorion CSS Loader Library or the Colorion CSS Text Effects library,
+entries marked **Uiverse** come from Uiverse, and entries marked **ScrollTide** re-implement
+components published by ScrollTide; see the licensing notes at the end.
 
 ## Buttons
 
@@ -293,6 +294,20 @@ Raised tab that slides and stretches between labels. Parameters: `tabs`, `select
 `shadowColor`, `fxColors`. Separate springs animate the indicator offset and width; landing spawns
 wedges above, a puff behind and speed lines.
 
+### `GlassTabs` — `navigation/GlassTabs.kt` **(ScrollTide: Glass Tabs)**
+
+Pill tab bar whose selection is a thick lens of liquid glass. Parameters: `items`, `selectedIndex`,
+`onSelected`, `modifier`, `trackColor`, `lensColor`, `contentColor`, `selectedContentColor`,
+`height` (`56.dp`), `cornerRadius` (`100.dp`).
+
+The lens is one Canvas pass behind the labels: stacked soft shadows, a frosted body with a bright
+rim and clipped inner shading, and coloured glint streaks that orbit the rim path (strongest while
+the lens moves and just after it lands). An under-damped spring moves the lens between tab centres
+while its width and height follow the remaining distance, so it squeezes to a rounder shape in
+flight and stretches back with a wobble on landing. Dragging the lens scrubs the nearest label and
+settles on release. Each label exposes a selectable `Tab` role; reduced motion removes the spring,
+the glint orbit and the drag.
+
 ## Backgrounds
 
 ### `AuroraBackground` — `backgrounds/AuroraBackground.kt`
@@ -392,6 +407,22 @@ of the AAR.
 No CSS is shipped with this library. The loader was re-authored with a Compose Canvas path and a
 subtracted bite path, and the KDoc names both originals. Keep this attribution block and the MIT
 notice with any redistribution of the AAR.
+
+### ScrollTide (Pro components)
+
+`GlassTabs` re-implements the Glass Tabs component published by ScrollTide:
+
+- Page: <https://www.scrolltide.co/components#c-glass-tabs>
+- Licence: ScrollTide Terms (proprietary, paid). A paid plan grants a personal and client-use
+  licence, not a redistribution licence.
+
+The component is a paid "Pro" item and its code fields are empty on the public page
+(`sourceCodeEnabled: false`), so no code or prompt was copied. The Compose implementation was
+written from the public description, stills and preview video. The web original refracts the track
+through a real glass lens; here the refraction is approximated with concentric rim gradients, a
+clipped frosted body and orbiting glints, without WebGL or backdrop sampling. If you need visual
+parity, obtain a ScrollTide licence and compare against the original. The Apache-2.0 licence on
+this library covers this Compose code only, not ScrollTide's design or names.
 
 ### Sakuga VFX
 

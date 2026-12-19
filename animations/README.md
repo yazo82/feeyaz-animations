@@ -108,6 +108,7 @@ also accepts its own colour, dimension and timing parameters.
 | Feedback | `SakugaToast` | `feedback/SakugaToast.kt` |
 | Navigation | `SegmentedTabs` | `navigation/SegmentedTabs.kt` |
 | Navigation | `SakugaTabs` | `navigation/SakugaTabs.kt` |
+| Navigation | `GlassTabs` | `navigation/GlassTabs.kt` |
 | Backgrounds | `AuroraBackground` | `backgrounds/AuroraBackground.kt` |
 | Miscellaneous | `ShimmerSkeleton` | `misc/ShimmerSkeleton.kt` |
 | Miscellaneous | `ConfettiBurst` | `misc/ConfettiBurst.kt` |
@@ -152,6 +153,11 @@ here: both were written from the public documentation of their props and behavio
 visual parity with the original, obtain a Wensity licence and compare against their source; the
 Apache-2.0 licence on this library covers the Compose code in this repository, not Wensity's
 design or names.
+
+`GlassTabs` is an independent native re-implementation of a component published by
+[ScrollTide](https://www.scrolltide.co/components#c-glass-tabs). It is a paid "Pro" item whose
+source is not published, so no code was copied: the Compose version was written from the public
+description and preview video. See [COMPONENTS.md](COMPONENTS.md) for the licence details.
 
 Twelve control animations (`SakugaImpactButton`, `SakugaSecondaryButton`, `SakugaToggle`,
 `SakugaSlider`, `SakugaCheckbox`, `SakugaRadioGroup`, `SakugaTextField`, `SakugaTabs`,
