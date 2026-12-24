@@ -21,6 +21,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -37,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
@@ -379,7 +385,16 @@ fun EmptyState(
 }
 
 @Composable
-fun ScreenPadding(): PaddingValues = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 40.dp)
+fun ScreenPadding(): PaddingValues {
+    val bars = WindowInsets.systemBars.asPaddingValues()
+    val direction = LocalLayoutDirection.current
+    return PaddingValues(
+        start = 20.dp + bars.calculateStartPadding(direction),
+        end = 20.dp + bars.calculateEndPadding(direction),
+        top = 12.dp + bars.calculateTopPadding(),
+        bottom = 40.dp + bars.calculateBottomPadding(),
+    )
+}
 
 @Composable
 fun VerticalGap(height: Dp = 14.dp) = Spacer(Modifier.size(height))
