@@ -15,6 +15,7 @@ import com.feeyaz.playground.ui.demos.GlassTabsDemo
 import com.feeyaz.playground.ui.demos.GyroRingsLoaderDemo
 import com.feeyaz.playground.ui.demos.HoldToConfirmButtonDemo
 import com.feeyaz.playground.ui.demos.KineticHeadlineDemo
+import com.feeyaz.playground.ui.demos.LiquidGlassTabBarDemo
 import com.feeyaz.playground.ui.demos.LiquidMetalButtonDemo
 import com.feeyaz.playground.ui.demos.LongShadowTextDemo
 import com.feeyaz.playground.ui.demos.NeonGlowTextDemo
@@ -456,6 +457,19 @@ object ComponentRegistry {
             explanation = "A pill of liquid glass glides between the tabs on an under-damped spring. Its width and height follow the remaining distance to the target, so it narrows in flight and stretches back as it lands and wobbles. The lens is drawn in one Canvas pass: a bright rim, a clipped frosted body and coloured glint streaks orbiting the rim, strongest while it moves and just after it lands. Dragging the lens scrubs the nearest tab and settles on release.",
             techniques = listOf("Canvas", "Animatable", "spring", "PathMeasure", "detectHorizontalDragGestures"),
             preview = { GlassTabsDemo() },
+        ),
+        AnimationComponent(
+            id = "liquid-glass-tab-bar",
+            name = "Liquid Glass Tab Bar",
+            category = AnimationCategory.NAVIGATION,
+            description = "A floating glass bottom bar whose lens slides between tabs, swells while it moves and bends the page behind it.",
+            keywords = listOf("navigation", "tabs", "bottom bar", "glass", "lens", "refraction", "drag", "keyboard"),
+            version = "0.1.0",
+            dateAdded = LocalDate.of(2026, 12, 24),
+            stageHeight = 390.dp,
+            explanation = "A pill of dark or light frosted glass floats over the page. The selected tab is marked by a clear lens that travels on a critically damped spring, so it never overshoots. While the lens moves or is held its size grows and the icon beneath it magnifies, both scaled by their own parameters. Dragging the lens scrubs along the bar and lands on the nearest enabled tab; arrow keys, Home and End move the selection from a keyboard. The track and lens are painted in one Canvas pass: tinted translucent body, frost veil, rim light, side caustics and a bright lens rim stand in for the original's backdrop refraction, which Compose cannot sample from sibling content. Reduced motion snaps the lens and turns off the swell.",
+            techniques = listOf("Canvas", "Animatable", "spring", "detectHorizontalDragGestures", "onPreviewKeyEvent", "graphicsLayer"),
+            preview = { LiquidGlassTabBarDemo() },
         ),
         AnimationComponent(
             id = "aurora-background",

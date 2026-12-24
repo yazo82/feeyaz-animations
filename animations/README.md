@@ -109,6 +109,7 @@ also accepts its own colour, dimension and timing parameters.
 | Navigation | `SegmentedTabs` | `navigation/SegmentedTabs.kt` |
 | Navigation | `SakugaTabs` | `navigation/SakugaTabs.kt` |
 | Navigation | `GlassTabs` | `navigation/GlassTabs.kt` |
+| Navigation | `LiquidGlassTabBar` | `navigation/LiquidGlassTabBar.kt` |
 | Backgrounds | `AuroraBackground` | `backgrounds/AuroraBackground.kt` |
 | Miscellaneous | `ShimmerSkeleton` | `misc/ShimmerSkeleton.kt` |
 | Miscellaneous | `ConfettiBurst` | `misc/ConfettiBurst.kt` |
@@ -146,10 +147,10 @@ Nine text effects (`NeonGlowText`, `WaveText`, `ChromeText`, `ScrambleText`, `Ex
 `LongShadowText`, `ReflectionText`, `TypewriterText`, `RainbowText`) are adapted from the
 MIT-licensed [Colorion CSS Text Effects](https://text-effects.colorion.co/) library.
 
-Two layout and button components (`LiquidMetalButton`, `BentoBoxGrid`) are independent native
-re-implementations of components published by [Wensity UI](https://ui.wensity.com/). Those two
+Three components (`LiquidMetalButton`, `BentoBoxGrid`, `LiquidGlassTabBar`) are independent native
+re-implementations of components published by [Wensity UI](https://ui.wensity.com/). Those
 components are paid "Pro" items on the Wensity site, so their source was never available or copied
-here: both were written from the public documentation of their props and behaviour. If you need
+here: they were written from the public documentation of their props and behaviour. If you need
 visual parity with the original, obtain a Wensity licence and compare against their source; the
 Apache-2.0 licence on this library covers the Compose code in this repository, not Wensity's
 design or names.

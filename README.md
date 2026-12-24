@@ -130,11 +130,11 @@ project. Their sources, licence and the two original assets that were deliberate
 recorded in `animations/COMPONENTS.md`. `PopsicleLoader` is adapted from the MIT-licensed
 [lovely-cougar-22 loader](https://uiverse.io/mihocsaszilard/lovely-cougar-22) on Uiverse.
 
-`LiquidMetalButton` and `BentoBoxGrid` re-implement the documented behaviour of two
-[Wensity UI](https://ui.wensity.com/) components. Those components are paid "Pro" items whose
-source is not published, so no code was copied; the Compose implementations are independent and
-were written from the public prop and behaviour descriptions. Licensing details are recorded in
-`animations/COMPONENTS.md`.
+`LiquidMetalButton`, `BentoBoxGrid` and `LiquidGlassTabBar` re-implement the documented behaviour
+of three [Wensity UI](https://ui.wensity.com/) components. Those components are paid "Pro" items
+whose source is not published, so no code was copied; the Compose implementations are independent
+and were written from the public prop and behaviour descriptions. Licensing details are recorded
+in `animations/COMPONENTS.md`.
 
 `GlassTabs` re-implements the documented behaviour of the Glass Tabs component from
 [ScrollTide](https://www.scrolltide.co/components#c-glass-tabs), another paid item whose source is

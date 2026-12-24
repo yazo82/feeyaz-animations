@@ -308,6 +308,26 @@ flight and stretches back with a wobble on landing. Dragging the lens scrubs the
 settles on release. Each label exposes a selectable `Tab` role; reduced motion removes the spring,
 the glint orbit and the drag.
 
+### `LiquidGlassTabBar` — `navigation/LiquidGlassTabBar.kt` **(Wensity UI: Liquid Glass Tab Bar)**
+
+Floating bottom tab bar whose selected tab is marked by a sliding glass lens. Parameters: `tabs`
+(`LiquidGlassTab`: `value`, `label`, `icon: (@Composable (Color) -> Unit)?`, `enabled`), `value`,
+`onValueChange`, `modifier`, `size` (`Sm`/`Md`/`Lg` presets for bar height, icon size and label
+size), `tone` (`Dark`/`Light`), `accent`, `showLabels` (`true`), `drag` (`true`), `magnify`
+(`0.5f`), `refraction` (`0.7f`), `frost` (`0.2f`), `swell` (`0.5f`), `label` (`"Tabs"`).
+
+A critically damped spring (no overshoot) moves the lens between tab centres and snaps it under
+reduced motion. While the lens moves or is held, its width and height grow with `swell` and the
+icon beneath it scales with `magnify`. Dragging the lens scrubs the nearest enabled tab and lands
+on release; disabled tabs are skipped. The arrow keys, Home and End move the selection when a tab
+has focus, and the container exposes its accessible name from `label`. Without `showLabels` the
+bar uses a shorter icon-only height and keeps each label as the tab's content description.
+
+The track and lens are painted in one Canvas pass: a translucent tinted body, frost veil, gloss
+cap and rim light for the track, and a clear body with side caustics, gloss, bright rim and
+hairline for the lens. Compose cannot sample sibling page content, so the original's backdrop
+refraction is approximated with these rim gradients, scaled by `refraction`.
+
 ## Backgrounds
 
 ### `AuroraBackground` — `backgrounds/AuroraBackground.kt`
@@ -353,14 +373,17 @@ with its source URL, author, licence and any reproduction limitations.
 
 ### Wensity UI (Pro components)
 
-`LiquidMetalButton` and `BentoBoxGrid` re-implement the behaviour of two Wensity UI components:
+`LiquidMetalButton`, `BentoBoxGrid` and `LiquidGlassTabBar` re-implement the behaviour of three
+Wensity UI components:
 
-- Site: <https://ui.wensity.com/components/liquid-metal-button> and
-  <https://ui.wensity.com/components/bento-box-grid>
+- Site: <https://ui.wensity.com/components/liquid-metal-button>,
+  <https://ui.wensity.com/components/bento-box-grid> and
+  <https://ui.wensity.com/components/liquid-glass-tab-bar>
 - Licence: Wensity Pro (paid). The source is not published and is not covered by an open licence.
 
-Nothing was copied: both components were written from the public prop tables and behaviour
-descriptions, with no access to the original React/Tailwind/WebGL code. They are independent
+Nothing was copied: the components were written from the public prop tables and behaviour
+descriptions, with no access to the original React/Tailwind/WebGL code (`LiquidGlassTabBar` also
+uses the public preview still for its look). They are independent
 Compose implementations, so the Apache-2.0 licence of this library covers this code only, not
 Wensity's designs, names or source. If a Wensity licence is obtained later, compare against their
 source before claiming visual parity. Do not replace these files with converted Wensity source
